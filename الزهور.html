@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html class="light" dir="rtl" lang="ar">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>صفحة حديقة الزهور</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com" rel="preconnect"/>
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&amp;family=Cairo:wght@400;700;900&amp;display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    
+    <style>
+        /* أنماط مخصصة لرموز جوجل وLightbox والقوائم المنسدلة */
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .dropdown-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+        }
+        .dropdown-content.show {
+            max-height: 5000px; /* قيمة كبيرة لضمان عرض المحتوى بالكامل */
+            transition: max-height 0.8s ease-in;
+        }
+        .lightbox {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.95);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+        }
+        .lightbox.active {
+            display: flex;
+        }
+        .lightbox-content {
+            position: relative;
+            max-width: 90%;
+            max-height: 90%;
+        }
+        .lightbox-content img {
+            max-width: 100%;
+            max-height: 90vh;
+            border-radius: 12px;
+            object-fit: contain;
+        }
+        .lightbox-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255,255,255,0.9);
+            border: none;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            z-index: 1001;
+        }
+        .lightbox-btn:hover {
+            background: white;
+            transform: translateY(-50%) scale(1.1);
+        }
+        .lightbox-prev {
+            right: 20px;
+        }
+        .lightbox-next {
+            left: 20px;
+        }
+        .lightbox-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: rgba(255,255,255,0.9);
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            z-index: 1001;
+        }
+        .lightbox-close:hover {
+            background: white;
+            transform: scale(1.1);
+        }
+    </style>
+    
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#6B8E23",
+                        "heading": "#2F4F4F",
+                        "background-light": "#F5F5DC",
+                        "background-dark": "#1b1e14",
+                        "accent": "#F4C2C2",
+                    },
+                    fontFamily: {
+                        "display": ["Cairo", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+</head>
+<body class="font-display bg-background-light dark:bg-background-dark">
+    <div class="relative flex min-h-screen w-full flex-col group/design-root overflow-x-hidden">
+        <div class="layout-container flex h-full grow flex-col">
+            <div class="flex flex-1 justify-center">
+                <div class="layout-content-container flex flex-col w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+                    
+                    <header class="flex items-center justify-center whitespace-nowrap border-b border-solid border-b-[#e0e0d1] dark:border-b-gray-700 px-4 py-4">
+                        <div class="flex items-center gap-4 text-heading dark:text-white">
+                            <span class="material-symbols-outlined text-primary text-3xl">local_florist</span>
+                            <h2 class="text-heading dark:text-white text-xl font-bold leading-tight tracking-[-0.015em]">حديقة الزهور</h2>
+                        </div>
+                    </header>
+
+                    <main class="flex-grow py-8 md:py-12">
+                        <div class="w-full mx-auto flex flex-col gap-10 md:gap-16 items-center">
+                            
+ 
+
+                            <section style="height: auto;" class="h-auto w-[90%]">
+    <div class="h-auto bg-white dark:bg-gray-800 rounded-xl shadow-lg overflow-hidden">
+        <button class="w-full flex items-center justify-between p-6 text-right hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors" onclick="toggleDropdown('videos')">
+            <div class="flex items-center space-x-3 space-x-reverse">
+                <span class="material-symbols-outlined text-primary text-2xl">play_circle</span>
+                <h2 class="text-2xl font-bold text-heading dark:text-white">فيديوهات</h2>
+            </div>
+            <span class="material-symbols-outlined text-gray-500 transition-transform" id="videos-arrow">expand_more</span>
+        </button>
+        
+        <div class="dropdown-content " id="videos-content">
+            <div class="p-6 border-t border-gray-200 dark:border-gray-600">
+                <div class="grid grid-cols-1 gap-6"> 
+                    <iframe width="100%" height="500" src="https://www.youtube.com/embed/hyG9MoZ9Zrw?si=fUTjYzXaP6zyXwQd" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                    <iframe width="100%" height="500" src="https://www.youtube.com/embed/VhyMR7fKt60?si=8RGS9IV7_rQDsZcw" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                    <iframe width="100%" height="500" src="https://www.youtube.com/embed/8GlruE1yTJo?si=ggQpzqgIwYHeDwoH" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                    <iframe width="100%" height="500" src="https://www.youtube.com/embed/q-XYptYCj4o?si=3t-ZTfn1P0ZYCsCH" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                    <iframe width="100%" height="500" src="https://www.youtube.com/embed/VGLrNxl5vYE?si=K2F19WC_zEKgU26I" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                    <iframe width="100%" height="500" src="https://www.youtube.com/embed/vsBzBADS7_Y?si=WMnXmrcaZLPdknW2" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+                            
+                        </div>
+                    </main>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="lightbox" id="lightbox">
+        <button class="lightbox-close" onclick="closeLightbox()">
+            <span class="material-symbols-outlined text-2xl">close</span>
+        </button>
+        <button class="lightbox-btn lightbox-prev" onclick="navigateLightbox('prev')">
+            <span class="material-symbols-outlined text-2xl">chevron_right</span>
+        </button>
+        <button class="lightbox-btn lightbox-next" onclick="navigateLightbox('next')">
+            <span class="material-symbols-outlined text-2xl">chevron_left</span>
+        </button>
+        <div class="lightbox-content">
+            <img id="lightbox-img" src="" alt="">
+        </div>
+    </div>
+
+    <script>
+        // بيانات الصور المعروضة في Lightbox
+        const flowersData = [
+            { src: "zz/z1.jpeg" },
+            { src: "zz/z2.jpeg" },
+            { src: "zz/z3.jpeg" },
+            { src: "zz/z4.jpeg" },
+            { src: "zz/z5.jpeg" },
+            { src: "zz/z7.jpeg" },
+            { src: "zz/z8.jpeg" },
+        
+        ];
+
+        // المتغيرات العامة لحالة Lightbox
+        let lightboxCurrentIndex = 0;
+        let lightboxCurrentType = 'flowers'; // النوع الحالي المعروض
+
+        // دالة تبديل القائمة المنسدلة
+        function toggleDropdown(type) {
+            const content = document.getElementById(`${type}-content`);
+            const arrow = document.getElementById(`${type}-arrow`);
+            
+            content.classList.toggle('show');
+            // تدوير السهم حسب حالة القائمة
+            arrow.style.transform = content.classList.contains('show') ? 'rotate(180deg)' : 'rotate(0deg)';
+        }
+
+        // دالة فتح Lightbox
+        function openLightbox(type, index) {
+            lightboxCurrentType = type;
+            lightboxCurrentIndex = index;
+            // حاليًا، يتم دعم صور "flowers" فقط
+            const data = type === 'flowers' ? flowersData : [];
+            
+            document.getElementById('lightbox-img').src = data[index].src;
+            document.getElementById('lightbox').classList.add('active');
+            document.body.style.overflow = 'hidden'; // لمنع التمرير في الخلفية
+        }
+
+        // دالة إغلاق Lightbox
+        function closeLightbox() {
+            document.getElementById('lightbox').classList.remove('active');
+            document.body.style.overflow = 'auto'; // إعادة تفعيل التمرير
+        }
+
+        // دالة التنقل بين الصور في Lightbox
+        function navigateLightbox(direction) {
+            const data = lightboxCurrentType === 'flowers' ? flowersData : [];
+            const totalItems = data.length;
+            
+            if (totalItems === 0) return;
+
+            if (direction === 'next') {
+                lightboxCurrentIndex = (lightboxCurrentIndex + 1) % totalItems;
+            } else {
+                // يستخدم الحساب التالي للتعامل مع الانتقال من البداية إلى النهاية بشكل صحيح
+                lightboxCurrentIndex = (lightboxCurrentIndex - 1 + totalItems) % totalItems;
+            }
+            
+            document.getElementById('lightbox-img').src = data[lightboxCurrentIndex].src;
+        }
+
+        // دالة وهمية لفتح الفيديو (يمكن ربطها بآلية مشغل فيديو حقيقي لاحقًا)
+        function openVideo(videoId) {
+            alert('سيتم فتح الفيديو: ' + videoId);
+            // هنا يمكنك إضافة منطق فتح الفيديو في نافذة منبثقة أو صفحة جديدة
+        }
+
+        // تهيئة الصفحة عند التحميل (إضافة مستمعات الأحداث)
+        document.addEventListener('DOMContentLoaded', function() {
+            // إغلاق اللايت بوكس بزر ESC
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape') {
+                    closeLightbox();
+                }
+                // التنقل بالأسهم (يمين ويسار)
+                if (document.getElementById('lightbox').classList.contains('active')) {
+                    if (e.key === 'ArrowRight') {
+                        navigateLightbox('prev'); // في اللغة العربية، السهم اليمين هو السابق
+                    }
+                    if (e.key === 'ArrowLeft') {
+                        navigateLightbox('next'); // السهم اليسار هو التالي
+                    }
+                }
+            });
+
+            // ضمان أن القوائم المنسدلة تكون مغلقة عند التحميل
+            document.getElementById('flowers-arrow').style.transform = 'rotate(0deg)';
+            document.getElementById('videos-arrow').style.transform = 'rotate(0deg)';
+            document.getElementById('games-arrow').style.transform = 'rotate(0deg)';
+        });
+    </script>
+</body>
+</html>

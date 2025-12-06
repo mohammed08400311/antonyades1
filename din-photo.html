@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>ديناصورات حديقة أنطونيادس</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com" rel="preconnect"/>
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&amp;display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#6B8E23",
+                        "heading": "#2F4F4F",
+                        "background-light": "#F5F5DC",
+                        "background-dark": "#1b1e14",
+                        "accent": "#F4C2C2",
+                    },
+                    fontFamily: {
+                        "display": ["Cairo", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+    <style>
+        body {
+            direction: rtl;
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+        .dropdown-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+        }
+        .dropdown-content.show {
+            max-height: 5000px;
+            transition: max-height 0.8s ease-in;
+        }
+        /* Lightbox Styles */
+        .lightbox {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.95);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+        }
+        .lightbox.active {
+            display: flex;
+        }
+        .lightbox-content {
+            position: relative;
+            max-width: 90%;
+            max-height: 90%;
+        }
+        .lightbox-content img {
+            max-width: 100%;
+            max-height: 90vh;
+            border-radius: 12px;
+            object-fit: contain;
+        }
+        .lightbox-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255,255,255,0.9);
+            border: none;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            z-index: 1001;
+        }
+        .lightbox-btn:hover {
+            background: white;
+            transform: translateY(-50%) scale(1.1);
+        }
+        .lightbox-prev {
+            right: 20px;
+        }
+        .lightbox-next {
+            left: 20px;
+        }
+        .lightbox-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: rgba(255,255,255,0.9);
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            z-index: 1001;
+        }
+        .lightbox-close:hover {
+            background: white;
+            transform: scale(1.1);
+        }
+    </style>
+</head>
+<body class="font-display bg-background-light dark:bg-background-dark">
+    <!-- Header -->
+    <header class="bg-white dark:bg-gray-800 shadow-sm py-4">
+        <div class="container mx-auto px-4">
+            <div class="flex items-center justify-center">
+                <div class="flex items-center space-x-3 space-x-reverse">
+                    <span class="material-symbols-outlined text-primary text-3xl">local_florist</span>
+                    <h1 class="text-xl font-bold text-heading dark:text-white">ديناصورات حديقة أنطونيادس</h1>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="py-8">
+        <div class="container mx-auto px-4 max-w-4xl">
+            
+            <!-- الديناصورات Section -->
+            <section class="mb-12">
+                <div class="bg-white dark:bg-gray-800 rounded-xl shadow-lg overflow-hidden">
+                    <!-- Dropdown Header -->
+                    <button class="w-full flex items-center justify-between p-6 text-right hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors" onclick="toggleDropdown('dinosaurs')">
+                        <div class="flex items-center space-x-3 space-x-reverse">
+                            <span class="material-symbols-outlined text-primary text-2xl">pets</span>
+                            <h2 class="text-2xl font-bold text-heading dark:text-white">ديناصورات حديقة أنطونيادس</h2>
+                        </div>
+                        <span class="material-symbols-outlined text-gray-500 transition-transform" id="dinosaurs-arrow">expand_more</span>
+                    </button>
+                    
+                    <!-- Dropdown Content -->
+                    <div class="dropdown-content show" id="dinosaurs-content">
+                        <div class="p-6 border-t border-gray-200 dark:border-gray-600">
+                            <div class="grid grid-cols-1 gap-6">
+                                <!-- ديناصور 1 -->
+                                <div class="group cursor-pointer" onclick="openLightbox('dinosaurs', 0)">
+                                    <div class="bg-gray-100 dark:bg-gray-700 rounded-lg overflow-hidden">
+                                        <img src="./din/din1.jpeg" 
+                                             alt="ديناصور 1" 
+                                             class="w-full h-auto">
+                                    </div>
+                                </div>
+                                
+                                <!-- ديناصور 2 -->
+                                <div class="group cursor-pointer" onclick="openLightbox('dinosaurs', 1)">
+                                    <div class="bg-gray-100 dark:bg-gray-700 rounded-lg overflow-hidden">
+                                        <img src="./din/din2.jpeg" 
+                                             alt="ديناصور 2" 
+                                             class="w-full h-auto">
+                                    </div>
+                                </div>
+                                
+                                <!-- ديناصور 3 -->
+                                <div class="group cursor-pointer" onclick="openLightbox('dinosaurs', 2)">
+                                    <div class="bg-gray-100 dark:bg-gray-700 rounded-lg overflow-hidden">
+                                        <img src="./din/din3.jpeg" 
+                                             alt="ديناصور 3" 
+                                             class="w-full h-auto">
+                                    </div>
+                                </div>
+                                
+                                <!-- ديناصور 4 -->
+                                <div class="group cursor-pointer" onclick="openLightbox('dinosaurs', 3)">
+                                    <div class="bg-gray-100 dark:bg-gray-700 rounded-lg overflow-hidden">
+                                        <img src="./din/din4.jpeg" 
+                                             alt="ديناصور 4" 
+                                             class="w-full h-auto">
+                                    </div>
+                                </div>
+                                
+                                <!-- ديناصور 5 -->
+                                <div class="group cursor-pointer" onclick="openLightbox('dinosaurs', 4)">
+                                    <div class="bg-gray-100 dark:bg-gray-700 rounded-lg overflow-hidden">
+                                        <img src="./din/din5.jpeg" 
+                                             alt="ديناصور 5" 
+                                             class="w-full h-auto">
+                                    </div>
+                                </div>
+                                
+                                <!-- ديناصور 6 -->
+                                <div class="group cursor-pointer" onclick="openLightbox('dinosaurs', 5)">
+                                    <div class="bg-gray-100 dark:bg-gray-700 rounded-lg overflow-hidden">
+                                        <img src="./din/din6.jpeg" 
+                                             alt="ديناصور 6" 
+                                             class="w-full h-auto">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- Lightbox -->
+    <div class="lightbox" id="lightbox">
+        <button class="lightbox-close" onclick="closeLightbox()">
+            <span class="material-symbols-outlined text-2xl">close</span>
+        </button>
+        <button class="lightbox-btn lightbox-prev" onclick="navigateLightbox('prev')">
+            <span class="material-symbols-outlined text-2xl">chevron_right</span>
+        </button>
+        <button class="lightbox-btn lightbox-next" onclick="navigateLightbox('next')">
+            <span class="material-symbols-outlined text-2xl">chevron_left</span>
+        </button>
+        <div class="lightbox-content">
+            <img id="lightbox-img" src="" alt="">
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-white dark:bg-gray-800 border-t border-gray-200 dark:border-gray-700 py-8 mt-12">
+        <div class="container mx-auto px-4 text-center">
+            <p class="text-gray-600 dark:text-gray-400">© 2024 برنامج حديقة أنطونيادس. كل الحقوق محفوظة.</p>
+        </div>
+    </footer>
+
+    <script>
+        // بيانات الديناصورات
+        const dinosaursData = [
+            { src: "dino1.jpg" },
+            { src: "dino2.jpg" },
+            { src: "dino3.jpg" },
+            { src: "dino4.jpg" },
+            { src: "dino5.jpg" },
+            { src: "dino6.jpg" }
+        ];
+
+        // المتغيرات العامة
+        let lightboxCurrentIndex = 0;
+        let lightboxCurrentType = 'dinosaurs';
+
+        // دوال القوائم المنسدلة
+        function toggleDropdown(type) {
+            const content = document.getElementById(`${type}-content`);
+            const arrow = document.getElementById(`${type}-arrow`);
+            
+            content.classList.toggle('show');
+            arrow.style.transform = content.classList.contains('show') ? 'rotate(180deg)' : 'rotate(0deg)';
+        }
+
+        // Lightbox functions
+        function openLightbox(type, index) {
+            lightboxCurrentType = type;
+            lightboxCurrentIndex = index;
+            const data = type === 'dinosaurs' ? dinosaursData : [];
+            
+            document.getElementById('lightbox-img').src = data[index].src;
+            document.getElementById('lightbox').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLightbox() {
+            document.getElementById('lightbox').classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        function navigateLightbox(direction) {
+            const data = lightboxCurrentType === 'dinosaurs' ? dinosaursData : [];
+            const totalItems = data.length;
+            
+            if (direction === 'next') {
+                lightboxCurrentIndex = (lightboxCurrentIndex + 1) % totalItems;
+            } else {
+                lightboxCurrentIndex = (lightboxCurrentIndex - 1 + totalItems) % totalItems;
+            }
+            
+            document.getElementById('lightbox-img').src = data[lightboxCurrentIndex].src;
+        }
+
+        // تهيئة الصفحة عند التحميل
+        document.addEventListener('DOMContentLoaded', function() {
+            // إغلاق اللايت بوكس بالزر ESC
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape') {
+                    closeLightbox();
+                }
+                if (e.key === 'ArrowRight') {
+                    navigateLightbox('prev');
+                }
+                if (e.key === 'ArrowLeft') {
+                    navigateLightbox('next');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

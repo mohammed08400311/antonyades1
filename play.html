@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>فيديوهات حديقة أنطونيادس</title>
+    <link rel="stylesheet" href="style3.css">
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com" rel="preconnect"/>
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&amp;display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+    <style>
+        body{
+    background-image: url(خلف55.jpeg);
+  background-size: cover;
+  background-repeat: no-repeat;
+  opacity:5 ;
+        }
+    </style>
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#6B8E23",
+                        "heading": "#2F4F4F",
+                        "background-light": "#F5F5DC",
+                        "background-dark": "#1b1e14",
+                        "accent": "#F4C2C2",
+                    },
+                    fontFamily: {
+                        "display": ["Cairo", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+    <style>
+        body {
+            direction: rtl;
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+        .video-card {
+            transition: all 0.3s ease;
+        }
+        .video-card:hover {
+            transform: translateY(-5px);
+        }
+        .play-button {
+            transition: all 0.3s ease;
+        }
+        .play-button:hover {
+            transform: scale(1.2);
+        }
+    </style>
+</head>
+<body class="font-display bg-background-light dark:bg-background-dark">
+    <!-- Header -->
+    <header class="bg-white dark:bg-gray-800 shadow-sm py-4">
+        <div class="container mx-auto px-4">
+            <div class="flex items-center justify-center">
+                <div class="flex items-center space-x-3 space-x-reverse">
+                    <span class="material-symbols-outlined text-primary text-3xl">local_florist</span>
+                    <h1 class="text-xl font-bold text-heading dark:text-white">فكر و العب و اكسب</h1>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="py-8">
+        <div class="container mx-auto px-4 max-w-4xl">
+            
+            <!-- الفيديوهات Section -->
+            <section class="mb-12">
+                <div class="bg-white dark:bg-gray-800 rounded-xl shadow-lg overflow-hidden">
+                    <!-- Dropdown Header -->
+                    <button class="w-full flex items-center justify-between p-6 text-right hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors" onclick="toggleDropdown('videos')">
+                        <div class="flex items-center space-x-3 space-x-reverse">
+                            <span class="material-symbols-outlined text-primary text-2xl">play_circle</span>
+                            <h2 class="text-2xl font-bold text-heading dark:text-white">اللعب معانا</h2>
+                        </div>
+                        <span class="material-symbols-outlined text-gray-500 transition-transform" id="videos-arrow">expand_more</span>
+                    </button>
+                    
+                    <!-- Dropdown Content -->
+                    <div class="dropdown-content show" id="videos-content">
+                        <div class="p-6 border-t border-gray-200 dark:border-gray-600">
+                            <div class="grid grid-cols-1 gap-6">
+
+
+
+<div  class="group w-100 cursor-pointer relative">
+    
+    
+    
+<div class="w-90">
+    <img class="w-90" src="sc1.png"  alt="" style="border-radius: 10px;">
+    <a href="https://cdn.htmlgames.com/FlowerGarden/"><button class="w-90" style="padding: 5px; font-size: 25px; background-color: darkorange; border-radius: 7px;" class="btn" >اللعب معانا</button></a>
+</div>
+<br>
+<br>
+
+
+<div class="w-90">
+    <img class="w-90" src="sc2.png"  alt="" style="border-radius: 10px;">
+    <a style="width: 100%;" href="https://flowers-game.my.canva.site/dag6rwxddbc"><button class="w-90" style="padding: 5px; font-size: 25px; background-color: darkorange; border-radius: 7px;" class="btn" >اللعب معانا</button></a>
+</div>
+
+<br>
+<br>
+
+<div class="w-90">
+    <img class="w-90" src="sc3.png"  alt="" style="border-radius: 10px;">
+    <a href="https://flowers-game.my.canva.site/dag6ru5jkqq"><button class="w-90" style="padding: 5px; font-size: 25px; background-color: darkorange; border-radius: 7px;" class="btn" >اللعب معانا</button></a>
+</div>
+
+<br>
+<br>
+
+<div class="w-90">
+    <img class="w-90" src="sc4.png"  alt="" style="border-radius: 10px;">
+    <a href="https://flowers-game.my.canva.site/dag6rrg-m1o"><button class="w-90" style="padding: 5px; font-size: 25px; background-color: darkorange; border-radius: 7px;" class="btn" >اللعب معانا</button></a>
+</div>
+
+<br>
+<br>
+
+
+
+
+
+
+                              
+
+
+
+
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- Footer -->
+    
+
+    <script>
+        // دوال القوائم المنسدلة
+        function toggleDropdown(type) {
+            const content = document.getElementById(`${type}-content`);
+            const arrow = document.getElementById(`${type}-arrow`);
+            
+            content.classList.toggle('show');
+            arrow.style.transform = content.classList.contains('show') ? 'rotate(180deg)' : 'rotate(0deg)';
+        }
+    </script>
+</body>
+    
+
+</html>

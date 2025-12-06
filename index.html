@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <link rel="stylesheet" href="style.css">
+    <title>الصفحة الرئيسية (تعديل الكروت)</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com" rel="preconnect"/>
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&amp;display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+    
+    <!-- Tailwind Config -->
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#6B8E23",
+                        "heading": "#2F4F4F",
+                        
+                        "background-dark": "#1b1e14",
+                        "accent": "#F4C2C2",
+                    },
+                    fontFamily: {
+                        "display": ["Cairo", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem", 
+                        "lg": "0.5rem", 
+                        "xl": "0.75rem", 
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+    
+    <!-- Custom Styles -->
+    <style>
+        body {
+            direction: rtl;
+        }
+        .carousel-item {
+            flex: 0 0 100%;
+        }
+    </style>
+</head>
+
+<body class="font-display">
+    <div class="relative flex h-auto min-h-screen w-full flex-col bg-background-light dark:bg-background-dark group/design-root overflow-x-hidden">
+        <div class="layout-container flex h-full grow flex-col">
+            <div class="flex flex-1 justify-center py-5">
+                <div class="layout-content-container flex flex-col max-w-[960px] flex-1">
+                    
+                    <!-- Header -->
+                    <header class="flex items-center justify-between whitespace-nowrap border-b border-solid border-b-[#e0e0d1] dark:border-b-gray-700 px-10 py-3">
+                        <div class="flex items-center gap-4 text-heading dark:text-gray-200">
+                            <span class="material-symbols-outlined text-primary text-3xl">local_florist</span>
+<h2 class="text-gray-100 text-lg font-bold leading-tight tracking-[-0.015em]">حديقة أنطونيادس</h2>                        </div>
+                        
+                        <nav class="flex flex-1 justify-end gap-8">
+    <a class="text-gray-100 text-sm font-medium leading-normal hover:text-primary dark:hover:text-primary transition-colors" href="index.html">الرئيسية</a>
+    <a class="text-gray-100 text-sm font-medium leading-normal hover:text-primary dark:hover:text-primary transition-colors" href="anton.html">انطنيادس</a>
+    <a class="text-gray-100 text-sm font-medium leading-normal hover:text-primary dark:hover:text-primary transition-colors" href="الزهور.html">حديقة الزهور</a>
+    <a class="text-gray-100 text-sm font-medium leading-normal hover:text-primary dark:hover:text-primary transition-colors" href="ديناصورات.html">حديقة الديناصورات</a>
+    <a class="text-gray-100 text-sm font-medium leading-normal hover:text-primary dark:hover:text-primary transition-colors" href="with.html">معا لحماية حديقتنا</a>
+    <a class="text-gray-100 text-sm font-medium leading-normal hover:text-primary dark:hover:text-primary transition-colors" href="play.html"> العب معنا</a>
+</nav>
+                    </header>
+                    
+                    <!-- Main Content -->
+                    <main class="flex flex-col gap-10 py-10 px-4">
+                        
+                        <!-- Hero Section -->
+                        <div style="width: 100%;" class="@[480px]:px-4">
+                            <div class="flex min-h-[480px] flex-col gap-6 bg-cover bg-center bg-no-repeat @[480px]:gap-8 @[480px]:rounded-lg items-center justify-center p-4" 
+                                 data-alt="A panoramic view of a lush, beautiful botanical garden with walking paths and diverse greenery." 
+                                 style='background-image: linear-gradient(rgba(0, 0, 0, 0.2) 0%, rgba(0, 0, 0, 0.5) 100%), url("مقدمة.jpeg");'>
+                                
+                                <div class="flex flex-col gap-2 text-center">
+                                    <h1 class="text-white text-4xl font-black leading-tight tracking-[-0.033em] @[480px]:text-5xl @[480px]:font-black @[480px]:leading-tight @[480px]:tracking-[-0.033em]">
+                                           هيا بنا نتعرف على حديقة انطونيادس
+                                    </h1>
+                                    <h2 class="text-white text-base font-normal leading-normal @[480px]:text-lg @[480px]:font-normal @[480px]:leading-normal">
+                                        اكتشف جمال وتاريخ حديقة انطنيادس النباتية الأكثر روعة في العالم.
+                                    </h2>
+                                </div>
+                                
+                                <a href="#111"><button class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 @[480px]:h-12 @[480px]:px-5 bg-primary hover:bg-primary/90 text-white text-sm font-bold leading-normal tracking-[0.015em] @[480px]:text-base @[480px]:font-bold @[480px]:leading-normal @[480px]:tracking-[0.015em]">
+                                    <span class="truncate">استكشف الحدائق</span>
+                                </button></a>
+                            </div>
+                        </div>
+                        
+                        <!-- Gardens Cards Section -->
+                        <div class="flex flex-col items-center gap-8 pt-10">
+                            
+                            <!-- Antoniadis Garden Card -->
+                            <a  class="group w-full max-w-3xl" href="anton.html">
+                                <div id="111" class="flex flex-col gap-4 overflow-hidden rounded-xl bg-white dark:bg-background-dark shadow-md hover:shadow-xl transition-shadow duration-300">
+                                    <div class="w-full h-56 bg-center bg-no-repeat bg-cover transition-transform duration-300 group-hover:scale-105" 
+                                         data-alt="A stunning photograph of Antoniadis Garden in Alexandria, showing its unique flora and historical architecture." 
+                                         style='background-image: url("انط\ خلف.jpeg");'>
+                                    </div>
+                                    <div class="p-5">
+                                        <h3 class="text-heading dark:text-gray-200 text-xl font-bold leading-tight group-hover:text-primary transition-colors">حديقة أنطونيادس</h3>
+                                    </div>
+                                </div>
+                            </a>
+                            
+                            <!-- Flower Garden Card -->
+                            <a class="group w-full max-w-3xl" href="الزهور.html">
+                                <div class="flex flex-col gap-4 overflow-hidden rounded-xl bg-white dark:bg-background-dark shadow-md hover:shadow-xl transition-shadow duration-300">
+                                    <div class="w-full h-56 bg-center bg-no-repeat bg-cover transition-transform duration-300 group-hover:scale-105" 
+                                         data-alt="A vibrant collection of rare and exotic flowers in full bloom." 
+                                         style='background-image: url("الزهور\ خلف.jpeg");'>
+                                    </div>
+                                    <div class="p-5">
+                                        <h3 class="text-heading dark:text-gray-200 text-xl font-bold leading-tight group-hover:text-primary transition-colors">حديقة الزهور</h3>
+                                    </div>
+                                </div>
+                            </a>
+                            
+                            <!-- Dinosaur Garden Card -->
+                            <a class="group w-full max-w-3xl" href="ديناصورات.html">
+                                <div class="flex flex-col gap-4 overflow-hidden rounded-xl bg-white dark:bg-background-dark shadow-md hover:shadow-xl transition-shadow duration-300">
+                                    <div class="w-full h-56 bg-center bg-no-repeat bg-cover transition-transform duration-300 group-hover:scale-105" 
+                                         data-alt="Close-up of historical statues and manicured hedges in a classical garden." 
+                                         style='background-image: url("ديناصورات\ خلف.jpeg");'>
+                                    </div>
+                                    <div class="p-5">
+                                        <h3 class="text-heading dark:text-gray-200 text-xl font-bold leading-tight group-hover:text-primary transition-colors">حديقة الديناصورات</h3>
+                                    </div>
+                                </div>
+                            </a>
+
+
+                            <a class="group w-full max-w-3xl" href="with.html">
+                                <div class="flex flex-col gap-4 overflow-hidden rounded-xl bg-white dark:bg-background-dark shadow-md hover:shadow-xl transition-shadow duration-300">
+                                    <div class="w-full h-56 bg-center bg-no-repeat bg-cover transition-transform duration-300 group-hover:scale-105" 
+                                         data-alt="Close-up of historical statues and manicured hedges in a classical garden." 
+                                         style='background-image: url("000.jpeg");'>
+                                    </div>
+                                    <div class="p-5">
+                                        <h3 class="text-heading dark:text-gray-200 text-xl font-bold leading-tight group-hover:text-primary transition-colors">معا لحماية حديقتنا</h3>
+                                    </div>
+                                </div>
+                            </a>
+
+                            <a class="group w-full max-w-3xl" href="play.html">
+                                <div class="flex flex-col gap-4 overflow-hidden rounded-xl bg-white dark:bg-background-dark shadow-md hover:shadow-xl transition-shadow duration-300">
+                                    <div class="w-full h-56 bg-center bg-no-repeat bg-cover transition-transform duration-300 group-hover:scale-105" 
+                                         data-alt="Close-up of historical statues and manicured hedges in a classical garden." 
+                                         style='background-image: url("111.jpeg");'>
+                                    </div>
+                                    <div class="p-5">
+                                        <h3 class="text-heading dark:text-gray-200 text-xl font-bold leading-tight group-hover:text-primary transition-colors"> العب و استمتع</h3>
+                                    </div>
+                                </div>
+                            </a>
+
+
+
+
+
+                            
+                            
+
+
+
+
+                            
+                        </div>
+                    </main>
+                    
+                    <!-- Footer -->
+                    <footer class="mt-10 border-t border-solid border-b-[#e0e0d1] dark:border-t-gray-700 px-10 py-8 text-center">
+                        <p class="text-heading/60 dark:text-gray-400 text-sm">© 2024 برنامج حدائق الزهور. كل الحقوق محفوظة.</p>
+                    </footer>
+                    
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
+
+
+
+
+
+
+
+
+<!-- 
+https://www.youtube.com/shorts/93Qen0ygN0k?feature=share -->حديقةالزهور
+
+<!-- https://www.youtube.com/shorts/KrBA_q9fi-c?feature=share -->
+ <!-- https://youtu.be/55TcTI8AiSw -->
